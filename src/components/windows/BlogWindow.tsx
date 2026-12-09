@@ -141,7 +141,7 @@ export function BlogWindow() {
                   setActivePost(post);
                 }
               }}
-              className="group apple-press flex cursor-pointer flex-col justify-between rounded-2xl border border-[#E4E4E1] bg-[#FAFAF8] p-5 hover:-translate-y-1 hover:border-[#1F3DFF]/40 hover:bg-white hover:shadow-[0_18px_36px_-12px_rgba(10,10,10,0.12)] focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:bg-zinc-900"
+              className="group apple-press flex min-w-0 cursor-pointer flex-col justify-between rounded-2xl border border-[#E4E4E1] bg-[#FAFAF8] p-5 hover:-translate-y-1 hover:border-[#1F3DFF]/40 hover:bg-white hover:shadow-[0_18px_36px_-12px_rgba(10,10,10,0.12)] focus-visible:outline-none dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:bg-zinc-900"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#5C5C5C] dark:text-zinc-400">

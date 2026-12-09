@@ -86,8 +86,9 @@ export function DockBar({ activeApp, onSelectApp }: DockBarProps) {
           iconEl.style.transform = `translate3d(0, ${(-liftY).toFixed(2)}px, 0) scale(${next.toFixed(3)})`;
         }
         if (btnEl) {
-          const extraSpace = (next - 1) * 14;
-          btnEl.style.marginInline = `${extraSpace.toFixed(2)}px`;
+          const isDesktop = typeof window !== "undefined" && window.innerWidth >= 640;
+          const extraSpace = isDesktop ? (next - 1) * 14 : 0;
+          btnEl.style.marginInline = isDesktop ? `${extraSpace.toFixed(2)}px` : "";
         }
       }
       if (moving) {
@@ -133,12 +134,12 @@ export function DockBar({ activeApp, onSelectApp }: DockBarProps) {
   return (
     <nav
       aria-label="Dock"
-      className="no-print fixed bottom-4 left-1/2 z-40 -translate-x-1/2"
+      className="no-print fixed bottom-3 left-1/2 z-40 w-[calc(100vw-16px)] max-w-[440px] -translate-x-1/2 sm:bottom-4 sm:w-auto sm:max-w-none"
     >
       <div
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="apple-glass flex items-end gap-1 rounded-[22px] border border-white/70 bg-[#F6F6F4]/80 px-2.5 py-2 shadow-[0_24px_60px_rgba(10,10,10,0.16),inset_0_1px_0_rgba(255,255,255,0.8)] sm:gap-2 sm:px-3.5 dark:border-white/10 dark:bg-zinc-900/75 dark:shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)]"
+        className="apple-glass grid grid-cols-6 items-end gap-0.5 rounded-[20px] border border-white/70 bg-[#F6F6F4]/85 px-1.5 py-1.5 shadow-[0_24px_60px_rgba(10,10,10,0.16),inset_0_1px_0_rgba(255,255,255,0.8)] sm:flex sm:gap-2 sm:rounded-[22px] sm:px-3.5 sm:py-2 dark:border-white/10 dark:bg-zinc-900/75 dark:shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)]"
       >
         {items.map((item, idx) => {
           const isActive = activeApp === item.id;
@@ -152,14 +153,14 @@ export function DockBar({ activeApp, onSelectApp }: DockBarProps) {
               type="button"
               onClick={() => onSelectApp(item.id)}
               aria-current={isActive ? "page" : undefined}
-              className="group relative flex flex-col items-center gap-1 rounded-xl px-1 py-0.5 hover:z-50 focus-visible:z-50 focus-visible:outline-none active:scale-95 sm:px-1.5"
+              className="group relative flex min-w-0 flex-col items-center gap-1 rounded-xl px-0.5 py-0.5 hover:z-50 focus-visible:z-50 focus-visible:outline-none active:scale-95 sm:px-1.5"
             >
               <span
                 ref={(el) => {
                   iconRefs.current[idx] = el;
                 }}
                 style={{ transformOrigin: "bottom center", willChange: "transform" }}
-                className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-[14px] sm:h-11 sm:w-11 ${
+                className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-[12px] sm:h-11 sm:w-11 sm:rounded-[14px] ${
                   isActive
                     ? `${item.accent} shadow-[0_8px_20px_rgba(0,0,0,0.18)]`
                     : "border border-black/10 bg-gradient-to-b from-white to-[#F2F2F0] text-[#1C1C1E] shadow-[0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_0_#fff] dark:border-white/15 dark:from-zinc-800 dark:to-zinc-900 dark:text-zinc-100 dark:shadow-[0_4px_12px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)]"
@@ -168,18 +169,18 @@ export function DockBar({ activeApp, onSelectApp }: DockBarProps) {
                 {item.icon}
               </span>
 
-              {/* macOS Pill Tooltip */}
+              {/* macOS Pill Tooltip (Desktop hover only) */}
               <span
                 style={{
                   transition:
                     "opacity 240ms var(--ease-dock), transform 240ms var(--ease-dock), translate 240ms var(--ease-dock)",
                 }}
-                className="apple-glass pointer-events-none absolute -top-13 z-50 translate-y-1 whitespace-nowrap rounded-lg border border-black/5 bg-[#1C1C1E]/95 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg group-hover:translate-y-0 group-hover:opacity-100 dark:border-white/10 dark:bg-zinc-100/95 dark:text-[#0A0A0A]"
+                className="apple-glass pointer-events-none absolute -top-13 z-50 hidden translate-y-1 whitespace-nowrap rounded-lg border border-black/5 bg-[#1C1C1E]/95 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg group-hover:translate-y-0 group-hover:opacity-100 sm:block dark:border-white/10 dark:bg-zinc-100/95 dark:text-[#0A0A0A]"
               >
                 {item.label}
               </span>
 
-              <span className="text-[10px] font-medium text-[#5C5C5C] sm:hidden dark:text-zinc-400">
+              <span className="w-full truncate text-center text-[9px] font-medium leading-tight text-[#5C5C5C] sm:hidden dark:text-zinc-400">
                 {item.label}
               </span>
 

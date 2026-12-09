@@ -96,7 +96,7 @@ export function ContactWindow() {
       )}
 
       {/* Left column */}
-      <div className="space-y-7 lg:col-span-7">
+      <div className="min-w-0 space-y-7 lg:col-span-7">
         <div>
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#EDF8F1] px-3 py-1.5 text-xs font-medium text-[#15723A] dark:bg-emerald-950/60 dark:text-emerald-300">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#12B76A]" />
@@ -121,7 +121,7 @@ export function ContactWindow() {
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#5C5C5C] dark:text-zinc-400">
                 {t.emailLabel}
               </p>
-              <p dir="ltr" className="font-mono text-sm font-medium text-[#0A0A0A] dark:text-white">
+              <p dir="ltr" className="break-all font-mono text-sm font-medium text-[#0A0A0A] dark:text-white">
                 {profile.email}
               </p>
             </div>
@@ -232,7 +232,7 @@ export function ContactWindow() {
       </div>
 
       {/* Right column */}
-      <div className="space-y-5 lg:col-span-5">
+      <div className="min-w-0 space-y-5 lg:col-span-5">
         <div className="relative overflow-hidden rounded-2xl border border-[#E4E4E1] bg-[#FAFAF8] p-4 dark:border-zinc-800 dark:bg-zinc-900">
           <div
             aria-hidden="true"
@@ -274,7 +274,7 @@ export function ContactWindow() {
             </div>
           </div>
 
-          <div className="apple-glass relative flex items-end justify-between rounded-xl border border-[#E4E4E1] bg-white/90 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/90">
+          <div className="apple-glass relative flex flex-wrap items-end justify-between gap-2 rounded-xl border border-[#E4E4E1] bg-white/90 p-3.5 dark:border-zinc-800 dark:bg-zinc-950/90">
             <div>
               <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5C5C5C] dark:text-zinc-400">
                 {locale === "fa" ? "ساعت محلی" : "LOCAL TIME"}

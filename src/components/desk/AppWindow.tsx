@@ -22,7 +22,7 @@ export function AppWindow({ title, onClose, children }: AppWindowProps) {
 
   return (
     <div
-      className="fixed inset-0 z-30 flex items-start justify-center bg-black/10 px-3 pt-16 pb-24 backdrop-blur-[2px] transition-all duration-300 sm:px-6 sm:pt-18 sm:pb-26 dark:bg-black/35"
+      className="fixed inset-0 z-30 flex items-start justify-center bg-black/10 px-2.5 pt-14 pb-22 backdrop-blur-[2px] transition-all duration-300 sm:px-6 sm:pt-18 sm:pb-26 dark:bg-black/35"
       onClick={onClose}
     >
       <div
@@ -33,7 +33,7 @@ export function AppWindow({ title, onClose, children }: AppWindowProps) {
         style={{
           transition: "max-width 420ms var(--ease-apple)",
         }}
-        className={`animate-window-in apple-glass flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-white/70 bg-white/92 shadow-[0_32px_90px_rgba(10,10,10,0.18),0_2px_10px_rgba(10,10,10,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/12 dark:bg-[#111113]/92 dark:shadow-[0_32px_90px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)] ${
+        className={`animate-window-in apple-glass flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-white/70 bg-white/92 shadow-[0_32px_90px_rgba(10,10,10,0.18),0_2px_10px_rgba(10,10,10,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] sm:rounded-[22px] dark:border-white/12 dark:bg-[#111113]/92 dark:shadow-[0_32px_90px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)] ${
           expanded ? "max-w-7xl" : "max-w-5xl"
         }`}
       >
@@ -87,7 +87,7 @@ export function AppWindow({ title, onClose, children }: AppWindowProps) {
         {/* Scrollable Window Body */}
         <div
           data-window-scroll="true"
-          className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8 lg:p-10"
+          className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-4 sm:p-8 lg:p-10"
         >
           {children}
         </div>

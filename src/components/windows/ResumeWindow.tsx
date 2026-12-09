@@ -50,7 +50,7 @@ export function ResumeWindow() {
                   onClick={() => setOpenJobId(isOpen ? "" : exp.id)}
                   aria-expanded={isOpen}
                   style={{ transition: "padding 320ms var(--ease-apple)" }}
-                  className="grid w-full grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 py-5 text-start hover:ps-2.5 active:opacity-80 sm:grid-cols-[1.1fr_1.3fr_0.7fr_28px]"
+                  className="grid w-full grid-cols-1 items-baseline gap-x-4 gap-y-1 py-4 text-start hover:ps-2.5 active:opacity-80 sm:grid-cols-[1.1fr_1.3fr_0.7fr_28px] sm:py-5"
                 >
                   <span className="text-lg font-semibold tracking-tight text-[#0A0A0A] sm:text-xl dark:text-white">
                     {exp.company[locale]}
@@ -110,7 +110,7 @@ export function ResumeWindow() {
 
       {/* Skills & Education Grid */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           <h3 className="font-mono text-xs uppercase tracking-wider text-[#5C5C5C] dark:text-zinc-400">
             {t.skillsTitle}
           </h3>
@@ -147,7 +147,7 @@ export function ResumeWindow() {
           </div>
         </div>
 
-        <div className="space-y-4 lg:col-span-4">
+        <div className="min-w-0 space-y-4 lg:col-span-4">
           <h3 className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#5C5C5C] dark:text-zinc-400">
             <GraduationCap className="h-4 w-4 text-[#1F3DFF] dark:text-sky-400" />
             <span>{t.educationTitle}</span>

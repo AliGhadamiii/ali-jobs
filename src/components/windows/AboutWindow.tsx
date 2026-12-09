@@ -74,9 +74,9 @@ export function AboutWindow({ onOpenContact }: { onOpenContact: () => void }) {
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12">
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* Main narrative column */}
-      <div className="space-y-6 lg:col-span-7">
+      <div className="min-w-0 space-y-6 lg:col-span-7">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-[#1F3DFF] dark:text-sky-400">
             {t.eyebrow}
@@ -132,7 +132,7 @@ export function AboutWindow({ onOpenContact }: { onOpenContact: () => void }) {
           <ul
             onPointerMove={handleDockMove}
             onPointerLeave={handleDockLeave}
-            className="mt-4 flex flex-wrap items-end justify-between gap-2 rounded-2xl border border-black/[0.06] bg-white/85 p-3 shadow-[inset_0_1px_0_#fff] dark:border-white/[0.08] dark:bg-zinc-950/70"
+            className="mt-4 grid grid-cols-3 place-items-center gap-3 rounded-2xl border border-black/[0.06] bg-white/85 p-3 shadow-[inset_0_1px_0_#fff] sm:flex sm:flex-wrap sm:items-end sm:justify-between sm:gap-2 dark:border-white/[0.08] dark:bg-zinc-950/70"
           >
             {designOpsTools.map((tool, idx) => {
               return (
@@ -142,7 +142,7 @@ export function AboutWindow({ onOpenContact }: { onOpenContact: () => void }) {
                     toolRefs.current[idx] = el;
                   }}
                   tabIndex={0}
-                  className="group relative flex w-16 flex-col items-center gap-1.5 outline-none hover:z-40 focus-within:z-40"
+                  className="group relative flex w-full min-w-0 flex-col items-center gap-1.5 outline-none hover:z-40 focus-within:z-40 sm:w-16"
                 >
                   <span
                     ref={(el) => {
@@ -156,10 +156,10 @@ export function AboutWindow({ onOpenContact }: { onOpenContact: () => void }) {
                   >
                     {tool.name.slice(0, 2).toUpperCase()}
                   </span>
-                  <span className="font-mono text-[11px] text-[#5C5C5C] transition-colors group-hover:text-[#0A0A0A] dark:text-zinc-400 dark:group-hover:text-white">
+                  <span className="truncate font-mono text-[11px] text-[#5C5C5C] transition-colors group-hover:text-[#0A0A0A] dark:text-zinc-400 dark:group-hover:text-white">
                     {tool.name}
                   </span>
-                  <span className="apple-glass pointer-events-none absolute -top-11 z-50 w-max max-w-[160px] rounded-lg bg-[#1C1C1E]/95 px-2.5 py-1 text-center text-[11px] text-white opacity-0 shadow-md transition-all duration-200 group-hover:-top-12 group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-zinc-100 dark:text-[#0A0A0A]">
+                  <span className="apple-glass pointer-events-none absolute -top-11 z-50 hidden w-max max-w-[160px] rounded-lg bg-[#1C1C1E]/95 px-2.5 py-1 text-center text-[11px] text-white opacity-0 shadow-md transition-all duration-200 group-hover:-top-12 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block dark:bg-zinc-100 dark:text-[#0A0A0A]">
                     {tool.tip[locale]}
                   </span>
                 </li>
@@ -170,7 +170,7 @@ export function AboutWindow({ onOpenContact }: { onOpenContact: () => void }) {
       </div>
 
       {/* Side Portrait, Facts & CTA */}
-      <div className="space-y-4 lg:col-span-5">
+      <div className="min-w-0 space-y-4 lg:col-span-5">
         <div className="group overflow-hidden rounded-2xl border border-[#E4E4E1] bg-[#FAFAF8] p-2.5 dark:border-zinc-800 dark:bg-zinc-900/60">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#FAFAF8] dark:bg-zinc-900">
             <div aria-hidden="true" className="desk-dots pointer-events-none absolute inset-0" />

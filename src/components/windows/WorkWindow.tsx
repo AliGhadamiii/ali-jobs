@@ -341,10 +341,10 @@ export function WorkWindow({ initialProjectId, onClearInitialProject }: WorkWind
             <button
               type="button"
               onClick={() => handleSwitchProject(prevProject)}
-              className="apple-press inline-flex items-center gap-2 rounded-xl border border-[#E4E4E1] bg-[#FAFAF8] px-4 py-2.5 text-start text-xs font-medium text-[#0A0A0A] hover:border-[#1F3DFF] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              className="apple-press inline-flex max-w-full min-w-0 items-center gap-2 rounded-xl border border-[#E4E4E1] bg-[#FAFAF8] px-3.5 py-2.5 text-start text-xs font-medium text-[#0A0A0A] hover:border-[#1F3DFF] sm:px-4 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             >
               <BackIcon className="h-3.5 w-3.5 shrink-0" />
-              <span className="line-clamp-1 max-w-[200px]">{prevProject.title[locale]}</span>
+              <span className="line-clamp-1 max-w-[200px] min-w-0">{prevProject.title[locale]}</span>
             </button>
           ) : (
             <span />
@@ -354,9 +354,9 @@ export function WorkWindow({ initialProjectId, onClearInitialProject }: WorkWind
             <button
               type="button"
               onClick={() => handleSwitchProject(nextProject)}
-              className="apple-press inline-flex items-center gap-2 rounded-xl border border-[#E4E4E1] bg-[#FAFAF8] px-4 py-2.5 text-end text-xs font-medium text-[#0A0A0A] hover:border-[#1F3DFF] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              className="apple-press inline-flex max-w-full min-w-0 items-center gap-2 rounded-xl border border-[#E4E4E1] bg-[#FAFAF8] px-3.5 py-2.5 text-end text-xs font-medium text-[#0A0A0A] hover:border-[#1F3DFF] sm:px-4 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             >
-              <span className="line-clamp-1 max-w-[200px]">{nextProject.title[locale]}</span>
+              <span className="line-clamp-1 max-w-[200px] min-w-0">{nextProject.title[locale]}</span>
               <ForwardIcon className="h-3.5 w-3.5 shrink-0" />
             </button>
           )}
@@ -419,7 +419,7 @@ export function WorkWindow({ initialProjectId, onClearInitialProject }: WorkWind
         </div>
       </div>
 
-      <div className="grid gap-7 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2 md:gap-7">
         {filtered.map((project, index) => (
           <FolderCard
             key={project.id}
@@ -490,19 +490,19 @@ function FolderCard({
       }}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className="folder-card group relative flex cursor-pointer flex-col text-start focus-visible:outline-none"
+      className="folder-card group relative flex w-full min-w-0 cursor-pointer flex-col text-start focus-visible:outline-none"
     >
       {/* Top Stepped macOS Folder Tab (flush die-cut silhouette) */}
-      <div className="flex items-end justify-between pe-4">
+      <div className="flex min-w-0 items-end justify-between gap-2 pe-3 sm:pe-4">
         <div
-          className={`relative z-10 -mb-px inline-flex items-center gap-2 rounded-t-[13px] border border-b-0 px-3.5 py-1.5 font-mono text-[11px] font-medium ${theme.surface} ${theme.tabText}`}
+          className={`relative z-10 -mb-px inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-t-[13px] border border-b-0 px-3 py-1.5 font-mono text-[11px] font-medium sm:gap-2 sm:px-3.5 ${theme.surface} ${theme.tabText}`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <span className="opacity-45">/</span>
-          <span>{t.filters[project.category]}</span>
+          <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${theme.dot}`} />
+          <span className="shrink-0">{String(index + 1).padStart(2, "0")}</span>
+          <span className="shrink-0 opacity-45">/</span>
+          <span className="truncate">{t.filters[project.category]}</span>
         </div>
-        <span className="pb-1.5 font-mono text-[11px] text-[#7A7A75] dark:text-zinc-500">
+        <span className="shrink-0 pb-1.5 font-mono text-[11px] text-[#7A7A75] dark:text-zinc-500">
           {project.year}
         </span>
       </div>
@@ -538,14 +538,14 @@ function FolderCard({
         </div>
 
         {/* Front Concentric Pocket Sleeve (24px - 10px = 14px exact concentric radius) */}
-        <div className="folder-pocket relative z-20 -mt-5 rounded-[14px] border border-black/[0.07] bg-white p-4 shadow-[0_-6px_18px_rgba(0,0,0,0.04)] group-hover:border-black/[0.12] dark:border-white/[0.09] dark:bg-[#1C1C1F] dark:shadow-[0_-6px_20px_rgba(0,0,0,0.35)] dark:group-hover:border-white/[0.15]">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="text-base font-semibold leading-snug tracking-tight text-[#0A0A0A] sm:text-[17px] dark:text-white">
+        <div className="folder-pocket relative z-20 -mt-5 min-w-0 rounded-[14px] border border-black/[0.07] bg-white p-3.5 shadow-[0_-6px_18px_rgba(0,0,0,0.04)] group-hover:border-black/[0.12] sm:p-4 dark:border-white/[0.09] dark:bg-[#1C1C1F] dark:shadow-[0_-6px_20px_rgba(0,0,0,0.35)] dark:group-hover:border-white/[0.15]">
+          <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+            <h3 className="min-w-0 flex-1 text-base font-semibold leading-snug tracking-tight text-[#0A0A0A] sm:text-[17px] dark:text-white">
               {project.title[locale]}
             </h3>
             <span
               dir="ltr"
-              className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ${theme.pillBg}`}
+              className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px] font-medium sm:px-2.5 sm:text-[11px] ${theme.pillBg}`}
             >
               {project.metrics[0]?.value}
             </span>
@@ -555,8 +555,8 @@ function FolderCard({
             {project.summary[locale]}
           </p>
 
-          <div className="mt-3 flex items-center justify-between gap-2 pt-1">
-            <div className="flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div className="flex min-w-0 flex-wrap gap-1.5">
               {project.tech.slice(0, 3).map((tag) => (
                 <span
                   key={tag}

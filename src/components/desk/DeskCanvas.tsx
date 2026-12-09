@@ -120,7 +120,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
     const desk = deskRef.current;
     const portrait = portraitRef.current;
     const noteEl = noteRef.current;
-    if (!desk || !portrait || window.innerWidth <= 1024) {
+    if (!desk || !portrait || window.innerWidth < 1024) {
       setNoodles({ paths: [], anchors: [] });
       return;
     }
@@ -247,7 +247,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
 
     if (!desk || !portrait || !hello || !h1Wrap || !g1 || !g2 || !sub || !noteEl) return;
 
-    const small = window.innerWidth <= 1024;
+    const small = window.innerWidth < 1024;
     if (small) {
       g1.style.fontSize = "";
       g2.style.fontSize = "";
@@ -429,7 +429,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
 
   // Dragging handlers for Desk Items (Note & Folders)
   const startDrag = (id: string, el: HTMLDivElement | null, e: React.PointerEvent) => {
-    if (window.innerWidth <= 1024 || e.button > 0 || !el) return;
+    if (window.innerWidth < 1024 || e.button > 0 || !el) return;
     e.stopPropagation();
     el.setPointerCapture(e.pointerId);
     zCounter.current += 1;
@@ -490,7 +490,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
   };
 
   const handlePortraitMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse" || window.innerWidth <= 1024 || !portraitImgRef.current) return;
+    if (e.pointerType !== "mouse" || window.innerWidth < 1024 || !portraitImgRef.current) return;
     const r = e.currentTarget.getBoundingClientRect();
     const ex = (e.clientX - r.left) / r.width - 0.5;
     const ey = (e.clientY - r.top) / r.height - 0.5;
@@ -517,7 +517,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
         setPeekProject(null);
       }}
       style={{ transition: "transform 450ms var(--ease-apple), opacity 400ms var(--ease-apple)" }}
-      className={`relative h-screen w-full overflow-y-auto overflow-x-hidden bg-[#FAFAF8] select-none lg:overflow-hidden dark:bg-[#050505] ${
+      className={`relative h-[100dvh] w-full max-w-full overflow-y-auto overflow-x-hidden bg-[#FAFAF8] select-none lg:overflow-hidden dark:bg-[#050505] ${
         appOpen ? "scale-[0.96] opacity-55" : "scale-100 opacity-100"
       }`}
     >
@@ -530,10 +530,10 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
       />
 
       {/* Top Bar (Aligned with Stage Grid on Desktop) */}
-      <div className="relative z-30 flex items-center justify-between px-5 py-4 lg:static">
+      <div className="relative z-30 flex items-center justify-between gap-2 px-4 py-3.5 sm:px-5 sm:py-4 lg:static">
         <div
           ref={cornerRef}
-          className="flex items-center gap-3 lg:absolute lg:top-5 lg:z-30"
+          className="flex min-w-0 items-center gap-2.5 sm:gap-3 lg:absolute lg:top-5 lg:z-30"
         >
           <span className="apple-press flex h-10 w-10 items-center justify-center rounded-xl border border-black/8 bg-white/90 font-display text-base font-bold tracking-tight text-[#0A0A0A] shadow-xs dark:border-white/10 dark:bg-zinc-900/90 dark:text-white">
             AJ
@@ -591,7 +591,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
       </div>
 
       {/* Reference Stage: Hello + Stacked Giant Title + Sub + Note | Centered Portrait | Folders + Noodles */}
-      <div className="relative px-5 pb-28 lg:pointer-events-none lg:absolute lg:inset-0 lg:p-0">
+      <div className="relative mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pt-1 pb-28 lg:pointer-events-none lg:static lg:mx-0 lg:block lg:max-w-none lg:p-0">
         {/* SVG Prototype Noodles (Desktop) */}
         <svg
           aria-hidden="true"
@@ -637,7 +637,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
         {/* Hello + Availability Inline Badge */}
         <p
           ref={helloRef}
-          className="pointer-events-auto relative z-20 m-0 flex flex-wrap items-center gap-3 text-xl font-light tracking-tight text-[#8A8A85] sm:text-2xl lg:absolute lg:whitespace-nowrap dark:text-zinc-400"
+          className="pointer-events-auto relative z-20 m-0 flex flex-wrap items-center justify-center gap-2.5 text-center text-lg font-light tracking-tight text-[#8A8A85] sm:text-2xl lg:absolute lg:justify-start lg:gap-3 lg:text-start lg:whitespace-nowrap dark:text-zinc-400"
         >
           <span>
             {deskT.helloPrefix}{" "}
@@ -665,7 +665,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
             setHoveredWord(1);
             updateWordSelection(1);
           }}
-          className="pointer-events-auto relative z-30 my-3 inline-block lg:absolute lg:my-0"
+          className="pointer-events-auto relative z-30 w-full max-w-full text-center lg:absolute lg:my-0 lg:inline-block lg:w-auto lg:text-start"
         >
           {/* Animated Figma Selection Frame over hovered word */}
           {selBox.w > 0 && (
@@ -695,7 +695,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
 
           <h1
             dir="ltr"
-            className="m-0 flex flex-col items-start font-display leading-[0.88] text-[#0B0F1A] uppercase whitespace-nowrap dark:text-white"
+            className="m-0 flex w-full max-w-full flex-col items-center font-display leading-[0.9] text-[#0B0F1A] uppercase whitespace-normal lg:w-auto lg:items-start lg:leading-[0.88] lg:whitespace-nowrap dark:text-white"
           >
             <span
               ref={g1Ref}
@@ -703,7 +703,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
                 setHoveredWord(0);
                 updateWordSelection(0);
               }}
-              className="inline-block cursor-default text-5xl font-medium tracking-[0.005em] sm:text-6xl"
+              className="inline-block max-w-full cursor-default text-[clamp(1.85rem,9vw,3.35rem)] font-medium tracking-[0.005em] sm:text-6xl"
             >
               {deskT.giantLine1}
             </span>
@@ -713,7 +713,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
                 setHoveredWord(1);
                 updateWordSelection(1);
               }}
-              className="inline-block cursor-default text-5xl font-semibold tracking-[0.005em] sm:text-6xl"
+              className="inline-block max-w-full cursor-default text-[clamp(1.85rem,9vw,3.35rem)] font-semibold tracking-[0.005em] sm:text-6xl"
             >
               {deskT.giantLine2}
             </span>
@@ -730,7 +730,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
             onOpenApp("about");
           }}
           title={isRtl ? "کلیک برای درباره من" : "Click to open About"}
-          className="pointer-events-auto relative z-20 mx-auto my-2 w-60 cursor-pointer sm:w-72 lg:absolute lg:m-0"
+          className="pointer-events-auto relative z-20 mx-auto my-0 w-48 cursor-pointer sm:w-64 lg:absolute lg:m-0 lg:w-72"
         >
           <img
             ref={portraitImgRef}
@@ -753,7 +753,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
         {/* Subtitle & Domain Chips */}
         <div
           ref={subRef}
-          className="pointer-events-auto relative z-20 max-w-md lg:absolute"
+          className="pointer-events-auto relative z-20 w-full max-w-full text-center lg:absolute lg:max-w-md lg:text-start"
         >
           {isRtl && (
             <p className="mb-1.5 text-base font-semibold text-[#0A0A0A] dark:text-zinc-100">
@@ -763,7 +763,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
           <p className="m-0 text-sm leading-relaxed text-[#5E5E5E] sm:text-base dark:text-zinc-400">
             {profile.heroSubtitle[locale]}
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
             {deskT.chips.map((chip) => {
               const toneClasses =
                 chip.tone === "ds"
@@ -797,7 +797,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
         </div>
 
         {/* Draggable Yellow Sticky Note + 4 Case Study Folders */}
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:pointer-events-none lg:contents">
+        <div className="grid w-full grid-cols-2 gap-3 lg:pointer-events-none lg:contents">
           {/* Draggable Sticky Note */}
           <div
             ref={noteRef}
@@ -806,12 +806,12 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
             onMouseEnter={() => setHotId("note")}
             onMouseLeave={() => setHotId(null)}
             onClick={(e) => e.stopPropagation()}
-            className={`pointer-events-auto relative col-span-2 cursor-grab touch-none hover:z-40 active:cursor-grabbing sm:col-span-1 lg:absolute lg:left-0 lg:top-0 ${
+            className={`pointer-events-auto relative col-span-2 cursor-grab touch-none hover:z-40 active:cursor-grabbing lg:absolute lg:left-0 lg:top-0 lg:col-span-1 ${
               activeItem === "note" ? "lg:z-40" : "lg:z-20"
             }`}
           >
             {activeItem === "note" && <SelectionOutline label="sticky.note" />}
-            <div className="dock-hover-card w-full rounded-[4px_4px_14px_4px] bg-[#FFF4B8] p-4 text-sm leading-snug text-[#3A3520] shadow-[0_1px_0_rgba(10,10,10,0.05),0_8px_20px_rgba(10,10,10,0.06)] hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(10,10,10,0.12)] lg:w-[220px]">
+            <div className="dock-hover-card w-full rounded-xl rounded-br-2xl bg-[#FFF4B8] p-4 text-sm leading-snug text-[#3A3520] shadow-[0_1px_0_rgba(10,10,10,0.05),0_8px_20px_rgba(10,10,10,0.06)] hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(10,10,10,0.12)] lg:w-[220px] lg:rounded-[4px_4px_14px_4px]">
               <b className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#7A6B1F]">
                 {deskT.stickyTitle}
               </b>
@@ -845,20 +845,20 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
                 onMouseEnter={() => setHotId(proj.id)}
                 onMouseLeave={() => setHotId(null)}
                 onClick={(e) => e.stopPropagation()}
-                className={`pointer-events-auto relative flex cursor-grab touch-none flex-col items-center hover:z-40 active:cursor-grabbing lg:absolute lg:left-0 lg:top-0 lg:w-[112px] ${
+                className={`pointer-events-auto relative flex w-full min-w-0 cursor-grab touch-none flex-col items-center rounded-2xl border border-[#E6E6E1] bg-white/85 px-2.5 py-3 hover:z-40 active:cursor-grabbing lg:absolute lg:left-0 lg:top-0 lg:w-[112px] lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 dark:border-zinc-800 dark:bg-zinc-900/75 dark:lg:bg-transparent ${
                   isSelected ? "lg:z-40" : "lg:z-20"
                 }`}
               >
                 {activeItem === proj.id && <SelectionOutline label={`${proj.id}.fig`} />}
                 <button
                   type="button"
-                  className="group flex w-28 flex-col items-center gap-2 rounded-xl p-1 text-center focus-visible:outline-none active:scale-95"
+                  className="group flex w-full min-w-0 flex-col items-center gap-2 rounded-xl p-1 text-center focus-visible:outline-none active:scale-95 lg:w-28"
                 >
                   <span
                     ref={(el) => {
                       folderIcoRefs.current[idx] = el;
                     }}
-                    className="desk-folder-icon relative h-[58px] w-[72px]"
+                    className="desk-folder-icon relative h-[52px] w-[66px] sm:h-[58px] sm:w-[72px]"
                   >
                     <svg viewBox="0 0 72 58" className="h-full w-full drop-shadow-sm">
                       <path
@@ -876,7 +876,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
                     </svg>
                   </span>
                   <span
-                    className={`rounded-md px-2 py-0.5 text-[12.5px] font-medium leading-tight transition-colors ${
+                    className={`max-w-full break-words rounded-md px-2 py-0.5 text-[12px] font-medium leading-tight transition-colors sm:text-[12.5px] ${
                       isSelected
                         ? "bg-[#1F3DFF] text-white"
                         : "text-[#0A0A0A] dark:text-zinc-100"
@@ -897,7 +897,7 @@ export function DeskCanvas({ appOpen, onOpenApp }: DeskCanvasProps) {
         {peekProject && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-apple-pop apple-glass pointer-events-auto fixed bottom-24 left-1/2 z-40 w-[min(360px,calc(100%-32px))] -translate-x-1/2 rounded-[18px] border border-white/75 bg-white/94 shadow-[0_28px_70px_rgba(10,10,10,0.22),inset_0_1px_0_#fff] lg:left-auto lg:end-48 lg:translate-x-0 dark:border-white/12 dark:bg-zinc-900/94 dark:shadow-[0_28px_70px_rgba(0,0,0,0.7)]"
+            className="animate-apple-pop apple-glass pointer-events-auto fixed bottom-22 left-1/2 z-40 max-h-[calc(100dvh-130px)] w-[calc(100vw-24px)] max-w-[360px] -translate-x-1/2 overflow-y-auto rounded-[18px] border border-white/75 bg-white/94 shadow-[0_28px_70px_rgba(10,10,10,0.22),inset_0_1px_0_#fff] lg:bottom-24 lg:left-auto lg:end-48 lg:translate-x-0 dark:border-white/12 dark:bg-zinc-900/94 dark:shadow-[0_28px_70px_rgba(0,0,0,0.7)]"
           >
             <div
               dir="ltr"
@@ -974,7 +974,7 @@ function SelectionOutline({ label }: { label: string }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-1.5 z-20 border-[1.5px] border-[#1F3DFF] dark:border-sky-400"
+      className="pointer-events-none absolute -inset-1.5 z-20 hidden border-[1.5px] border-[#1F3DFF] lg:block dark:border-sky-400"
     >
       <span className="absolute -left-1 -top-1 h-2 w-2 border-[1.5px] border-[#1F3DFF] bg-white dark:border-sky-400 dark:bg-zinc-950" />
       <span className="absolute -right-1 -top-1 h-2 w-2 border-[1.5px] border-[#1F3DFF] bg-white dark:border-sky-400 dark:bg-zinc-950" />
