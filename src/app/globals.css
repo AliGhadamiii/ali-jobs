@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter-tight), var(--font-iranyekanx), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dosis), var(--font-iranyekanx), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-dock: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-dock: 250ms;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-[#FAFAF8] text-[#0A0A0A] antialiased transition-colors duration-300 dark:bg-[#050505] dark:text-[#F5F5F3];
+  }
+}
+
+/* Figma-style dotted desk background */
+.desk-dots {
+  background-image: radial-gradient(#C9C9C4 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  opacity: 0.55;
+}
+
+.dark .desk-dots {
+  background-image: radial-gradient(#323236 1px, transparent 1.3px);
+  opacity: 0.75;
+}
+
+/* Cursor spotlight brightening dots around mouse */
+.desk-spotlight {
+  background-image: radial-gradient(#8A8A84 1.25px, transparent 1.5px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 70%);
+  mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 70%);
+}
+
+.dark .desk-spotlight {
+  background-image: radial-gradient(#71717A 1.25px, transparent 1.5px);
+}
+
+/* Prototype noodle flow animation */
+@keyframes noodleFlow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+.noodle-flow {
+  stroke-dasharray: 6 6;
+  animation: noodleFlow 0.65s linear infinite;
+}
+
+/* Apple-style frosted glass */
+.apple-glass {
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+
+/* macOS silky hover & tactile press micro-interaction (matched to Dock speed) */
+.apple-press {
+  will-change: transform;
+  transition:
+    transform var(--dur-dock) var(--ease-dock),
+    translate var(--dur-dock) var(--ease-dock),
+    scale var(--dur-dock) var(--ease-dock),
+    background-color var(--dur-dock) var(--ease-dock),
+    box-shadow var(--dur-dock) var(--ease-dock),
+    border-color var(--dur-dock) var(--ease-dock),
+    opacity var(--dur-dock) var(--ease-dock);
+}
+.apple-press:active {
+  transform: scale(0.985);
+}
+
+/* macOS Sheet / Window smooth glide entrance */
+@keyframes appleSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-window-in {
+  animation: appleSheetIn 0.44s var(--ease-apple) both;
+}
+
+/* macOS Quick Look smooth pop */
+@keyframes applePopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-apple-pop {
+  animation: applePopIn 0.38s var(--ease-apple) both;
+}
+
+/* Dynamic-Island toast animation */
+@keyframes appleToastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-apple-toast {
+  animation: appleToastIn 0.32s var(--ease-spring) both;
+}
+
+/* Silky macOS drill-in / drill-out view transitions (GPU composited) */
+@keyframes macosPushIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes macosPopBack {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-macos-push {
+  animation: macosPushIn 0.44s var(--ease-apple) both;
+}
+
+.animate-macos-pop {
+  animation: macosPopBack 0.38s var(--ease-apple) both;
+}
+
+/* Smooth macOS Folder Card: frame stays grounded while photo inside animates at Dock speed (~250ms) */
+.folder-card {
+  will-change: transform;
+  transition: transform var(--dur-dock) var(--ease-dock);
+}
+.folder-card:active {
+  transform: scale(0.985);
+}
+
+.folder-sheet {
+  transform: translate3d(0, 0, 0);
+}
+
+.folder-sheet-img {
+  will-change: transform;
+  transform-origin: center center;
+  transition: transform var(--dur-dock) var(--ease-dock);
+}
+.folder-card:hover .folder-sheet-img {
+  transform: translate3d(0, -3px, 0) scale(1.08);
+}
+
+.folder-pocket {
+  transition: border-color var(--dur-dock) var(--ease-dock);
+}
+
+.case-cover {
+  transition: border-color var(--dur-dock) var(--ease-dock);
+}
+.case-cover-img {
+  will-change: transform;
+  transform-origin: center center;
+  transition: transform var(--dur-dock) var(--ease-dock);
+}
+.case-cover:hover .case-cover-img {
+  transform: translate3d(0, -3px, 0) scale(1.06);
+}
+
+/* Desktop folder & interactive card hover matched to Dock velocity */
+.desk-folder-icon {
+  will-change: transform;
+  transition: transform var(--dur-dock) var(--ease-dock);
+}
+.group:hover .desk-folder-icon {
+  transform: translate3d(0, -6px, 0) scale(1.06);
+}
+
+.dock-hover-card {
+  will-change: transform;
+  transition:
+    transform var(--dur-dock) var(--ease-dock),
+    translate var(--dur-dock) var(--ease-dock),
+    scale var(--dur-dock) var(--ease-dock),
+    border-color var(--dur-dock) var(--ease-dock),
+    background-color var(--dur-dock) var(--ease-dock),
+    box-shadow var(--dur-dock) var(--ease-dock);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    overflow: auto !important;
+    height: auto !important;
+  }
+}
